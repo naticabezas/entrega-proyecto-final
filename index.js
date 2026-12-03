@@ -1,5 +1,7 @@
 import express from 'express';
 import cors from "cors";
+import bodyParser from "body-parser";
+import productsRouter from './src/routes/products.routes.js';
 
 const app = express();
 
@@ -11,6 +13,10 @@ credentials: true
 };
 
 app.use(cors(corsOptions));
+
+app.use(body-parser.json());
+
+app.use('/api', productsRouter);
 
 app.use((req, res, next) => {
     res.status(404).json({

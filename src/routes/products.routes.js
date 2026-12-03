@@ -3,12 +3,12 @@ import { getAllProducts, getProduct, createProduct, deleteProduct} from "../cont
 
 const router = express.Router();
 
-router.get("/products", getAllPrducts)
+router.get("/products", getAllProducts);
 
-router.get("/products/:id", getPrduct);
+router.get("/products/:id", getProduct);
 
-router.post("/products/create", authentication, createProduct);
+router.post("/products/create", createProduct);
 
-router.delete("/products/:id", authentication, deleteProduct);
+router.delete("/products/:id", deleteProduct);
 
 export default router;

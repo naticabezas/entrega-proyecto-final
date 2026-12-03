@@ -14,7 +14,7 @@ credentials: true
 
 app.use(cors(corsOptions));
 
-app.use(body-parser.json());
+app.use(bodyParser.json());
 
 app.use('/api', productsRouter);
 

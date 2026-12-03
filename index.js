@@ -2,9 +2,14 @@ import express from 'express';
 
 const app = express();
 
-app.get('/', (req, res) => {
-    res.send('Hola, mundo desde Express!');
-});
+const corsOptions = {
+origin: ["*"],
+methods: ['GET', 'POST', 'PUT', 'DELETE'],
+allowedHeaders: ['Content-Type', 'Authorization'],
+credentials: true
+};
+
+app.use(cors(corsOptions));
 
 app.use((req, res, next) => {
     res.status(404).json({

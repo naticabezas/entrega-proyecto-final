@@ -10,3 +10,7 @@ const products = [
         price: 2000
     }
 ]
+
+export const getAllProducts = async (req, res) => {
+    res.status(200).json(products);
+};

@@ -10,3 +10,5 @@ router.get("/products/:id", getPrduct);
 router.post("/products/create", authentication, createProduct);
 
 router.delete("/products/:id", authentication, deleteProduct);
+
+export default router;

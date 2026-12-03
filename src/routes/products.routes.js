@@ -1,15 +1,12 @@
 import express from 'express';
+import { getAllProducts, getProduct, createProduct, deleteProduct} from "../controllers/products.controllers.js";
 
 const router = express.Router();
 
-router.get("/products", (req, res) => {
-    getAllPrducts;
-})
+router.get("/products", getAllPrducts)
 
-router.get("/products/:id", (req, res) => {
-    getPrduct;
-})
+router.get("/products/:id", getPrduct);
 
-router.get("/products", (req, res) => {
-    getAllPrducts;
-})
+router.post("/products/create", authentication, createProduct);
+
+router.delete("/products/:id", authentication, deleteProduct);

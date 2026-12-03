@@ -1,4 +1,3 @@
-import { cloneElement } from "react";
 import { db } from "../data/data.js";
 
 import { collection, getDocs, getDoc, addDoc, deleteDoc, doc } from "firebase/firestore";
@@ -13,6 +12,8 @@ export async function getAllProducts() {
         querySnapshot.forEach((doc) => {
             products.push({ id: doc.id, ...doc.data() });
         });
+
+        return products;
     } catch (error) {
         console.error(`Error obteniendo la colección PRODUCTS:`, error);
         throw error;
@@ -24,7 +25,7 @@ export async function getProductById(id) {
         const productDoc = await getDoc(doc(productsCollection, id));
 
         if (productDoc.exists()) {
-            return productDoc.data();
+            return { ...productDoc.data(), id: productDoc.id };
         } else {
             return null;
         }
@@ -34,11 +35,11 @@ export async function getProductById(id) {
     }
 };
 
-export async function createProduct() {
+export async function createProduct(product) {
     try {
         const newProduct = await addDoc(productsCollection, product);
 
-        return {id: newProduct, ...product };
+        return { ...product, id: newProduct.id };
     } catch (error) {
         console.error(`Error creando el producto en products:`, error);
         throw error;
@@ -47,7 +48,7 @@ export async function createProduct() {
 
 export async function deleteProduct(id) {
     try {
-        const deleteProduct = await deleteDoc(doc(productsCollection, id));
+        await deleteDoc(doc(productsCollection, id));
 
         return id;
     } catch (error) {

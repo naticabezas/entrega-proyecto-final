@@ -2,6 +2,7 @@ import express from 'express';
 import cors from "cors";
 import bodyParser from "body-parser";
 import productsRouter from './src/routes/products.routes.js';
+import authRouter from "./src/routes/auth.routes.js";
 
 const app = express();
 
@@ -15,6 +16,8 @@ credentials: true
 app.use(cors(corsOptions));
 
 app.use(bodyParser.json());
+
+app.use("/auth", authRouter);
 
 app.use('/api', productsRouter);
 

@@ -1,4 +1,5 @@
 import { getAllProducts, getProductById, createProduct, deleteProduct } from "../models/products.models.js";
+import { AppError } from "../errors/appError.js";
 
 export async function getAllProductsService() {
     const products = await getAllProducts();
@@ -17,7 +18,6 @@ export async function getProductByIdService(id) {
 };
 
 export async function createProductService(product) {
-    const newProduct = await createProduct(product);
     if (!product || typeof product.name !== "string"
         || product.name.trim() === "") {
 
@@ -28,8 +28,7 @@ export async function createProductService(product) {
         throw new AppError("La categoria del producto es obligtoria", 400);
     }
 
-    if (typeof product.price !== "number"
-        || !Number.isFinite(product.price)
+    if (typeof product.price !== "number" || !Number.isFinite(product.price)
         || product.price <= 0) {
 
         throw new AppError("El precio debe ser mayor a cero", 400);
@@ -40,6 +39,7 @@ export async function createProductService(product) {
         throw new AppError("El stock debe ser un entero no negativo", 400);
     }
 
+    const newProduct = await createProduct(product);
     return newProduct;
 }
 

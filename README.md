@@ -30,23 +30,6 @@ API REST orientada a la administración de un catálogo de productos, desarrolla
 | body-parser | Interpretación de cuerpos JSON. |
 | Vercel | Plataforma de despliegue. |
 
-## Arquitectura
-
-El proyecto se organiza en capas para separar el enrutamiento, el procesamiento de solicitudes, la lógica de negocio y el acceso a datos.
-
-```mermaid
-flowchart TD
-    A[Cliente HTTP] --> B[Express / Routes]
-    B -->|Operaciones protegidas| C[Middleware JWT]
-    C --> D[Products Controllers]
-    B -->|Consultas públicas| D
-    D --> E[Products Services]
-    E --> F[Products Models]
-    F --> G[(Cloud Firestore)]
-    B -->|Login| H[Auth Controller]
-    H --> I[Token Generator]
-```
-
 ## Requisitos previos
 
 - Node.js y npm.
@@ -82,10 +65,6 @@ flowchart TD
 
 4. Configurar Firebase. En `src/data/data.js`, `projectId` y `messagingSenderId` están definidos directamente en el código. Si se utiliza otro proyecto de Firebase, actualizar ambos valores. La colección utilizada es `products`.
 
-   Las reglas de seguridad de Firestore deben permitir las operaciones de la aplicación según un diseño de acceso seguro. El JWT propio de esta API no autentica automáticamente al SDK de Firebase ante Firestore.
-
-> No publicar el archivo `.env`, contraseñas ni claves secretas en el repositorio.
-
 ## Ejecución del servidor
 
 ```bash
@@ -93,8 +72,6 @@ npm start
 ```
 
 URL local: `http://localhost:3000`.
-
-API desplegada: [Vercel](https://entrega-proyecto-final-beryl.vercel.app/api/products).
 
 ## Endpoints de la API
 
@@ -125,8 +102,6 @@ Ejemplo de cuerpo JSON:
 | `category` | String | Obligatorio, no vacío. |
 | `price` | Number | Número finito mayor a cero. |
 | `stock` | Number | Entero mayor o igual a cero. |
-
-Firestore genera el identificador del documento, que se devuelve como `id` en las respuestas de creación y consulta.
 
 ## Ejemplos de uso
 
@@ -245,26 +220,6 @@ La aplicación se encuentra desplegada en Vercel.
 - Listado de productos: https://entrega-proyecto-final-beryl.vercel.app/api/products
 
 El archivo `vercel.json` contiene la configuración del despliegue. Para reproducirlo, importar el repositorio en Vercel y configurar las variables de entorno indicadas anteriormente. Las peticiones de ejemplo pueden adaptarse reemplazando la URL local por la URL base de Vercel. La ruta raíz no está definida como endpoint de la API.
-
-## Pruebas manuales con Postman
-
-Se realizaron las siguientes pruebas manuales en el entorno local, con resultados satisfactorios:
-
-| Caso de prueba | Estado HTTP |
-| --- | --- |
-| Inicio de sesión válido | 200 |
-| Listado de productos | 200 |
-| Creación de producto válido | 201 |
-| Consulta por ID | 200 |
-| Eliminación de producto | 200 |
-| Creación con datos inválidos | 400 |
-| Petición protegida sin token | 401 |
-| Petición protegida con token inválido | 403 |
-| Consulta de producto inexistente | 404 |
-| Inicio de sesión con credenciales incorrectas | 401 |
-| Consulta de ruta inexistente | 404 |
-
-También se comprobó la persistencia de los productos en la colección `products` de Cloud Firestore. No se incluye una suite de pruebas automatizadas.
 
 ## Seguridad y mejoras futuras
 

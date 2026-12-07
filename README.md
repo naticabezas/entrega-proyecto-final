@@ -51,16 +51,23 @@ API REST orientada a la administración de un catálogo de productos, desarrolla
    npm install
    ```
 
-3. Crear un archivo `.env` en la raíz del proyecto:
+3. Crear el archivo `.env` a partir de la plantilla `.env.example` incluida en el repositorio:
+
+
 
    ```dotenv
-   FIREBASE_API_KEY=tu_api_key
-   FIREBASE_AUTH_DOMAIN=tu_auth_domain
-   FIREBASE_STORAGE_BUCKET=tu_storage_bucket
-   FIREBASE_APP_ID=tu_app_id
-   JWT_SECRET_KEY=tu_clave_secreta_segura
-   ADMIN_EMAIL=admin@example.com
-   ADMIN_PASSWORD=tu_contraseña_segura
+   # Firebase Configuration
+   FIREBASE_API_KEY=your_api_key
+   FIREBASE_AUTH_DOMAIN=your_auth_domain
+   FIREBASE_STORAGE_BUCKET=your_storage_bucket
+   FIREBASE_APP_ID=your_app_id
+
+   # JWT Configuration
+   JWT_SECRET_KEY=your_secret_key
+
+   # Administrator Credentials
+   ADMIN_EMAIL=your_email
+   ADMIN_PASSWORD=your_password
    ```
 
 4. Configurar Firebase. En `src/data/data.js`, `projectId` y `messagingSenderId` están definidos directamente en el código. Si se utiliza otro proyecto de Firebase, actualizar ambos valores. La colección utilizada es `products`.
@@ -185,6 +192,7 @@ Los controladores de productos utilizan la clase personalizada `AppError` para d
 
 ```text
 .
+├── .env.example
 ├── .gitignore
 ├── index.js
 ├── package.json
